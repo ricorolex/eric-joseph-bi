@@ -777,3 +777,4 @@ st.navigation(nav, position="sidebar", expanded=True).run()
 st.markdown('<div class="site-footer">© Synoptic BI · Data: U.S. Census Bureau (ACS, County Business Patterns), '
             'Bureau of Labor Statistics (QCEW), Bureau of Economic Analysis, FDIC, Federal Reserve (FRED). '
             'For informational purposes only; not legal or investment advice.</div>', unsafe_allow_html=True)
+
