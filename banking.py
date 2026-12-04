@@ -2,7 +2,8 @@
 
 Inputs
   universe : DataFrame[zip_code, city, latitude, longitude, (population)]
-  cbp      : DataFrame[zip_code, estab_total, estab_lt5, estab_5_19, estab_20plus, employees, payroll_k]
+  cbp      : DataFrame[zip_code, estab_total, estab_lt5, estab_5_19, estab_20_99, estab_100plus, estab_20plus,
+             employees, payroll_k]
   branches : DataFrame[bank, cert, address, city, zip5, lat, lon, deposits_usd]   (FDIC Summary of Deposits)
 
 Notes on meaning
@@ -17,7 +18,7 @@ import pandas as pd
 
 EARTH_MILES = 3958.8
 DEFAULT_WEIGHTS = {"volume": 40, "underserved": 40, "density": 20}
-SMALL_DEFS = ["Under 20 employees", "Under 5 employees"]
+SMALL_DEFS = ["Under 100 employees", "Under 20 employees", "Under 5 employees"]
 STAT_COLS = ["zip_code", "branches_in_zip", "banks_in_zip", "deposits_in_zip", "top_bank",
              "top_bank_share_pct", "deposit_hhi"]
 
@@ -178,11 +179,16 @@ def build_banking_table(universe: pd.DataFrame, cbp: pd.DataFrame | None, branch
 
     if cbp is not None:
         t = t.merge(cbp, on="zip_code", how="left")
-    for col in ("estab_total", "estab_lt5", "estab_5_19", "estab_20plus", "employees", "payroll_k"):
+    for col in ("estab_total", "estab_lt5", "estab_5_19", "estab_20_99", "estab_100plus", "estab_20plus",
+                "employees", "payroll_k"):
         if col not in t:
             t[col] = 0.0
         t[col] = t[col].fillna(0)  # a ZIP missing from CBP has no employer establishments
-    t["small_biz"] = t["estab_lt5"] + (t["estab_5_19"] if small_def == SMALL_DEFS[0] else 0)
+    t["small_biz"] = t["estab_lt5"]
+    if small_def in (SMALL_DEFS[0], SMALL_DEFS[1]):
+        t["small_biz"] = t["small_biz"] + t["estab_5_19"]
+    if small_def == SMALL_DEFS[0]:
+        t["small_biz"] = t["small_biz"] + t["estab_20_99"]
 
     t = t.merge(zip_branch_stats(branches), on="zip_code", how="left")
     for col in ("branches_in_zip", "banks_in_zip", "deposits_in_zip"):

@@ -324,7 +324,9 @@ def _size_bucket(label: str) -> str | None:
         return "lt5"
     if nums[0] in (5, 10):
         return "5_19"
-    return "20plus"
+    if nums[0] in (20, 50):
+        return "20_99"
+    return "100plus"
 
 
 def parse_cbp(rows: list[list[str]]) -> pd.DataFrame:
@@ -336,11 +338,12 @@ def parse_cbp(rows: list[list[str]]) -> pd.DataFrame:
         df[c] = pd.to_numeric(df[c], errors="coerce")
     df["bucket"] = df["EMPSZES_LABEL"].map(_size_bucket)
     est = df.pivot_table(index="zip_code", columns="bucket", values="ESTAB", aggfunc="sum").reindex(
-        columns=["total", "lt5", "5_19", "20plus"])
+        columns=["total", "lt5", "5_19", "20_99", "100plus"])
     tot = df[df["bucket"] == "total"].set_index("zip_code")
     out = pd.DataFrame({
         "estab_total": est["total"], "estab_lt5": est["lt5"], "estab_5_19": est["5_19"],
-        "estab_20plus": est["20plus"],
+        "estab_20_99": est["20_99"], "estab_100plus": est["100plus"],
+        "estab_20plus": est["20_99"].fillna(0) + est["100plus"].fillna(0),
         "employees": tot["EMP"], "payroll_k": tot["PAYANN"],
     }).reset_index()
     return out

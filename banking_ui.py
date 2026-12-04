@@ -275,7 +275,7 @@ def render() -> None:
     VIEWS = {
         "Opportunity": ["rank", "city", "zip_code", "opportunity", "rating", "coverage", "small_biz", "branches_in_zip",
                         "small_biz_per_branch", "branches_nearby"],
-        "Small business": ["city", "zip_code", "small_biz", "estab_lt5", "estab_5_19", "estab_20plus", "estab_total",
+        "Small business": ["city", "zip_code", "small_biz", "estab_lt5", "estab_5_19", "estab_20_99", "estab_100plus", "estab_total",
                            "employees", "small_biz_per_10k_pop", "population"],
         "Banks & deposits": ["city", "zip_code", "branches_in_zip", "banks_in_zip", "deposits_in_zip_m",
                              "deposits_per_small_biz_k", "top_bank", "top_bank_share_pct", "deposit_hhi",
@@ -293,7 +293,8 @@ def render() -> None:
         "small_biz": cc.NumberColumn("Small businesses", format="%d"),
         "estab_lt5": cc.NumberColumn("Under 5 emp.", format="%d"),
         "estab_5_19": cc.NumberColumn("5 to 19 emp.", format="%d"),
-        "estab_20plus": cc.NumberColumn("20+ emp.", format="%d"),
+        "estab_20_99": cc.NumberColumn("20 to 99 emp.", format="%d"),
+        "estab_100plus": cc.NumberColumn("100+ emp.", format="%d"),
         "estab_total": cc.NumberColumn("All employer businesses", format="%d"),
         "employees": cc.NumberColumn("Employees", format="%d"),
         "small_biz_per_10k_pop": cc.NumberColumn("Per 10k residents", format="%.0f"),

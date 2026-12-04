@@ -71,7 +71,7 @@ ID_COLS = ["city", "county", "zip_code"]
 
 
 BANK_ID_COLS = ["rank", "city", "zip_code", "coverage", "top_bank", "capture_label", "hhi_label"]
-BANK_METRICS = ["opportunity", "small_biz", "estab_lt5", "estab_5_19", "estab_20plus", "estab_total", "employees",
+BANK_METRICS = ["opportunity", "small_biz", "estab_lt5", "estab_5_19", "estab_20_99", "estab_100plus", "estab_20plus", "estab_total", "employees",
                 "small_biz_per_branch", "small_biz_per_10k_pop", "population", "branches_in_zip", "banks_in_zip",
                 "deposits_in_zip_m", "deposits_per_small_biz_k", "top_bank_share_pct", "deposit_hhi",
                 "branches_nearby", "deposits_nearby_m", "capture_index", "hhi_used", "underperforming_branches"]
