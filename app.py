@@ -43,7 +43,7 @@ def _record_banking_sources(module):
 for _m in (banking_ui, batch_ui):
     _record_banking_sources(_m)
 
-st.set_page_config(page_title="Synoptic BI", page_icon="📊", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="Synoptic BI", page_icon="📊", layout="wide", initial_sidebar_state="auto")
 
 NAVY, TEAL, SLATE = "#0b1f3a", "#0e7490", "#64748b"
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -51,56 +51,58 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 st.markdown(
     """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
-html, body, [class*="css"], .stApp { font-family: 'Inter', system-ui, sans-serif; }
-.block-container { padding-top: 1.6rem; padding-bottom: 3rem; max-width: 1400px; }
-#MainMenu, footer { visibility: hidden; }
+/* Layout: comfortable on large screens, compact on phones. Fonts and colours come from .streamlit/config.toml. */
+.block-container { padding-top: 3rem; padding-bottom: 3rem; max-width: 1320px; }
+@media (min-width: 1200px) { html { font-size: 17px; } }
+#MainMenu, footer, .stAppDeployButton { visibility: hidden; }
 
-/* Sidebar: navy menu, as in the redesign */
-section[data-testid="stSidebar"] { background: #0b1f3a; }
-section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a span,
-section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a { color: #c9d6e6 !important; }
-section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="page"] { background: rgba(255,255,255,.12); }
-section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a[aria-current="page"] span { color: #fff !important; font-weight: 600; }
-section[data-testid="stSidebar"] [data-testid="stSidebarNav"] a:hover { background: rgba(255,255,255,.08); }
-section[data-testid="stSidebar"] [data-testid="stNavSectionHeader"],
-section[data-testid="stSidebar"] [data-testid="stNavSectionHeader"] * { color: #8fa6bf !important; }
-section[data-testid="stSidebar"] [data-testid="stSidebarNav"] svg,
-section[data-testid="stSidebar"] [data-testid="stSidebarNav"] [data-testid="stIconMaterial"] { color: #8fa6bf !important; fill: #8fa6bf; }
-section[data-testid="stSidebar"] [data-testid="stWidgetLabel"] p,
-section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
-section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] h3,
-section[data-testid="stSidebar"] [data-testid="stExpander"] summary p,
-section[data-testid="stSidebar"] [data-testid="stSliderTickBarMin"],
-section[data-testid="stSidebar"] [data-testid="stSliderTickBarMax"] { color: #e2e8f0 !important; }
-section[data-testid="stSidebar"] [data-testid="stExpander"] details { border-color: rgba(255,255,255,.2); }
-section[data-testid="stSidebar"] hr { border-color: rgba(255,255,255,.15); }
+/* Sidebar menu */
+[data-testid="stSidebarNav"] a { border-radius: 8px; padding-top: .35rem; padding-bottom: .35rem; }
+[data-testid="stSidebarNav"] a[aria-current="page"] { background: rgba(255,255,255,.12); }
+[data-testid="stSidebarNav"] a[aria-current="page"] span { font-weight: 600; color: #fff; }
+[data-testid="stNavSectionHeader"] { opacity: .7; letter-spacing: .02em; }
 
 /* Page header */
-.ph-crumb { font-size: .82rem; color: #64748b; margin-bottom: 2px; }
-.ph-title { font-family: 'Space Grotesk', 'Inter', sans-serif; font-size: 2rem; font-weight: 600; line-height: 1.15;
-            letter-spacing: -.02em; margin: 0 0 4px 0; color: inherit; }
-.ph-sub { font-size: .98rem; color: inherit; opacity: .75; margin-bottom: 12px; max-width: 820px; }
-.pill { display:inline-block; padding: 3px 12px; border-radius: 999px; font-size: .75rem; font-weight: 600; margin-right: 6px; }
+.ph-crumb { font-size: .85rem; color: #64748b; margin-bottom: 4px; }
+.ph-title { font-size: clamp(1.55rem, 1.1rem + 1.4vw, 2.2rem); font-weight: 700; line-height: 1.2;
+            letter-spacing: -.015em; margin: 0 0 6px 0; color: #0b1f3a; }
+.ph-sub { font-size: 1rem; color: #475569; margin-bottom: 14px; max-width: 860px; line-height: 1.5; }
+.pill { display:inline-block; padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; margin: 0 6px 6px 0; }
 .pill-live { background:#dcfce7; color:#166534; } .pill-sample { background:#fef3c7; color:#92400e; }
 .pill-muted { background:#eef2f6; color:#334155; }
 
-/* Login hero (password screen only) */
-.hero { background: linear-gradient(120deg, #0b1f3a 0%, #0e4d64 55%, #0e7490 100%); border-radius: 20px;
-        padding: 30px 36px; margin-bottom: 22px; color: #fff; }
-.hero-title { font-size: 2.4rem; font-weight: 800; letter-spacing: -.02em; }
+/* Password screen */
+.hero { background: linear-gradient(120deg, #0b1f3a 0%, #0e4d64 55%, #0e7490 100%); border-radius: 18px;
+        padding: 28px 30px; margin-bottom: 20px; color: #fff; }
+.hero-title { font-size: clamp(1.8rem, 1.2rem + 2vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; }
 .hero-sub { font-size: 1rem; color: #cfe8ee; }
 
-.kpi { background:#fff; border:1px solid #e5eaf1; border-radius:14px; padding:14px 18px; height: 100%; }
-.kpi-label { font-size:.78rem; color:#64748b; font-weight:500; }
-.kpi-value { font-family: 'Space Grotesk', 'Inter', sans-serif; font-size:1.6rem; font-weight:700; color:#0b1f3a; margin-top:2px; }
-.kpi-sub { font-size:.82rem; color:#0e7490; font-weight:500; }
-.section-title { font-size:1.1rem; font-weight:700; color:inherit; margin: 6px 0 2px 0; }
-.section-sub { font-size:.88rem; color:inherit; opacity:.78; margin-bottom:10px; }
-.plain { background:#e8f6f8; color:#0b1f3a; border-radius:12px; padding:14px 16px; font-size:.92rem; line-height:1.5; }
-.task-title { font-weight:700; font-size:1rem; margin-bottom:2px; }
-.task-sub { font-size:.86rem; opacity:.75; min-height: 2.6em; }
-.site-footer { text-align:center; color:#94a3b8; font-size:.8rem; margin-top:36px; }
+/* Cards */
+.kpi { background:#fff; border:1px solid #e1e8f0; border-radius:14px; padding:16px 18px; height: 100%; }
+.kpi-label { font-size:.85rem; color:#475569; font-weight:500; line-height: 1.3; }
+.kpi-value { font-size: clamp(1.4rem, 1.05rem + 1vw, 1.9rem); font-weight:700; color:#0b1f3a; margin-top:4px;
+             line-height: 1.15; overflow-wrap: anywhere; }
+.kpi-sub { font-size:.85rem; color:#0e7490; font-weight:500; margin-top: 4px; line-height: 1.35; }
+.section-title { font-size:1.15rem; font-weight:700; color:#0b1f3a; margin: 10px 0 4px 0; }
+.section-sub { font-size:.92rem; color:#475569; margin-bottom:10px; line-height: 1.45; }
+.plain { background:#e8f6f8; color:#0b1f3a; border-radius:12px; padding:14px 16px; font-size:.95rem; line-height:1.55; }
+.task-title { font-weight:700; font-size:1.05rem; margin-bottom:4px; color:#0b1f3a; }
+.task-sub { font-size:.92rem; color:#475569; line-height: 1.45; min-height: 2.8em; }
+.site-footer { text-align:center; color:#94a3b8; font-size:.8rem; margin-top:36px; line-height: 1.5; }
+
+/* Phones and small tablets */
+@media (max-width: 640px) {
+  .block-container { padding: 3rem .9rem 2.5rem .9rem; }
+  .ph-sub { font-size: .95rem; }
+  .kpi { padding: 12px 14px; }
+  .kpi-label, .kpi-sub { font-size: .8rem; }
+  .task-sub { min-height: 0; }
+  /* KPI rows: two cards per row instead of one long column */
+  [data-testid="stHorizontalBlock"]:has(.kpi) { flex-wrap: wrap; gap: .6rem; }
+  [data-testid="stHorizontalBlock"]:has(.kpi) > [data-testid="stColumn"] {
+      flex: 1 1 calc(50% - .6rem) !important; min-width: calc(50% - .6rem) !important; width: auto !important; }
+  .plain { font-size: .92rem; }
+}
 </style>
 """,
     unsafe_allow_html=True,
@@ -282,12 +284,21 @@ def page_home() -> None:
                 "Florida market, lending and macro intelligence. Pick a task below, or ask a question in plain English.")
     st.markdown(status_pills, unsafe_allow_html=True)
     st.write("")
+    if MISSING_PAGES:
+        st.warning("These pages are not in the repo yet, so they are hidden from the menu: "
+                   + "; ".join(MISSING_PAGES) + ". Upload them into a folder named `pages` next to app.py.")
+    if not os.path.exists(os.path.join(HERE, "macro_core.py")) and "macro" in P:
+        st.error("macro_core.py is missing from the main folder, so the Macro pages cannot load.")
 
-    q = st.chat_input("Ask Synoptic, e.g. Which ZIPs have many small businesses but few bank branches?",
-                      max_chars=500)
-    if q:
-        ss["pending_q"] = q
+    with st.form("home_ask", clear_on_submit=True, border=False):
+        a1, a2 = st.columns([5, 1], vertical_alignment="bottom")
+        q = a1.text_input("Ask Synoptic a question", max_chars=500,
+                          placeholder="e.g. Which ZIPs have many small businesses but few bank branches?")
+        asked = a2.form_submit_button("Ask", type="primary", width="stretch")
+    if asked and q.strip():
+        ss["pending_q"] = q.strip()
         st.switch_page(P["ask"])
+    st.write("")
 
     tasks = [
         ("finder", "Find the best markets", "Rank Florida markets on growth, income, education and industry."),
@@ -735,10 +746,35 @@ def page_sources() -> None:
 
 
 # ================================================================== NAVIGATION
+MISSING_PAGES: list[str] = []
+
+
+def _find_page_file(name: str):
+    """Find a page file even if the folder or file name is slightly off: pages/, Pages/, page/ or the main
+    folder, any capitalisation, and download copies such as "Macro_Outlook (1).py" or "Macro_Outlook-2.py"."""
+    import re as _re
+    stem = os.path.splitext(name)[0].lower()
+    pat = _re.compile(rf"^{_re.escape(stem)}(\s*\(\d+\)|-\d+)?\.py$", _re.I)
+    exact = os.path.join(HERE, "pages", name)
+    if os.path.exists(exact):
+        return exact
+    for root, dirs, files in os.walk(HERE):
+        dirs[:] = [d for d in dirs if not d.startswith((".", "__")) and d not in ("venv", "node_modules")]
+        if os.path.relpath(root, HERE).count(os.sep) > 1:
+            continue
+        for fn in sorted(files):
+            if pat.match(fn) and os.path.join(root, fn) != os.path.abspath(__file__):
+                return os.path.join(root, fn)
+    return None
+
+
 def _file_page(name: str, title: str, icon: str, url_path: str):
-    """A page from pages/, added only when the file exists in the repo."""
-    path = os.path.join(HERE, "pages", name)
-    return st.Page(path, title=title, icon=icon, url_path=url_path) if os.path.exists(path) else None
+    """A page from pages/, added only when its file is in the repo (see MISSING_PAGES)."""
+    path = _find_page_file(name)
+    if path is None:
+        MISSING_PAGES.append(f"{title} (pages/{name})")
+        return None
+    return st.Page(path, title=title, icon=icon, url_path=url_path)
 
 
 P = {
@@ -751,8 +787,7 @@ P = {
     "branches": st.Page(page_branches, title="Branches & small businesses", icon=":material/account_balance:",
                         url_path="branches"),
     "profiles": _file_page("Bank_Financials.py", "Bank profiles", ":material/monitoring:", "bank-profiles"),
-    "macro": (_file_page("Macro_Outlook.py", "Macro outlook", ":material/trending_up:", "macro-outlook")
-              or _file_page("Macro_Quant.py", "Macro Quant", ":material/trending_up:", "macro-quant")),
+    "macro": _file_page("Macro_Outlook.py", "Macro outlook", ":material/trending_up:", "macro-outlook"),
     "fed": _file_page("Fed_Impact.py", "Fed decision impact", ":material/account_balance_wallet:", "fed-impact"),
     "ask": st.Page(page_ask, title="Ask Synoptic", icon=":material/forum:", url_path="ask"),
     "memos": st.Page(page_memos, title="Memos & briefs", icon=":material/description:", url_path="memos"),

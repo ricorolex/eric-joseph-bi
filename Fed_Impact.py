@@ -149,10 +149,40 @@ tdf = pd.DataFrame(table)
 
 left, right = st.columns([2.3, 1], gap="large")
 with left:
+    # Responsive table: five columns on a computer, a compact two-line card per indicator on a phone.
+    st.markdown("""<style>
+.fi { border:1px solid #e1e8f0; border-radius:12px; overflow:hidden; margin-bottom:14px; }
+.fi-g { font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#0e7490; margin:10px 0 6px; }
+.fi-r { display:grid; grid-template-columns: minmax(0,2.2fr) repeat(3, minmax(0,1fr)) minmax(0,1.5fr); gap:8px;
+        padding:10px 14px; border-top:1px solid #eef2f6; align-items:center; font-size:.95rem; }
+.fi-r:first-child { border-top:0; }
+.fi-h { background:#f4f7fb; color:#475569; font-size:.8rem; font-weight:600; }
+.fi-n { font-weight:600; color:#0b1f3a; }
+.fi-v { text-align:right; font-variant-numeric: tabular-nums; }
+.fi-b { text-align:right; font-weight:700; }
+.fi-x { text-align:right; color:#64748b; font-size:.88rem; }
+.fi-l { display:none; }
+@media (max-width: 640px) {
+  .fi-h { display:none; }
+  .fi-r { grid-template-columns: repeat(3, minmax(0,1fr)); row-gap:4px; padding:12px; }
+  .fi-n { grid-column: 1 / -1; }
+  .fi-v, .fi-b { text-align:left; }
+  .fi-x { grid-column: 1 / -1; text-align:left; }
+  .fi-l { display:block; font-size:.72rem; color:#64748b; font-weight:500; }
+}
+</style>""", unsafe_allow_html=True)
     for grp in ("Borrowing costs", "Households", "Business and markets"):
-        st.markdown(f'<div style="font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;'
-                    f'color:#0e7490;margin:8px 0 2px">{grp}</div>', unsafe_allow_html=True)
-        mc.wide(st.dataframe, tdf[tdf["Group"] == grp].drop(columns="Group"), hide_index=True)
+        sub = tdf[tdf["Group"] == grp]
+        html = ('<div class="fi-r fi-h"><span>Indicator</span><span class="fi-v">Now</span>'
+                '<span class="fi-v">In 3 months</span><span class="fi-v">In 12 months</span>'
+                '<span class="fi-x">Likely range, 12 months</span></div>')
+        for _, r in sub.iterrows():
+            html += (f'<div class="fi-r"><span class="fi-n">{escape(r["Indicator"])}</span>'
+                     f'<span class="fi-v"><span class="fi-l">Now</span>{escape(r["Now"])}</span>'
+                     f'<span class="fi-v"><span class="fi-l">3 months</span>{escape(r["In 3 months"])}</span>'
+                     f'<span class="fi-b"><span class="fi-l">12 months</span>{escape(r["In 12 months"])}</span>'
+                     f'<span class="fi-x">Range {escape(r["Range, 12 mo"])}</span></div>')
+        st.markdown(f'<div class="fi-g">{grp}</div><div class="fi">{html}</div>', unsafe_allow_html=True)
     st.caption("Shows the effect of this decision alone, starting from today's levels; other news will move these "
                "too. Ranges widen further out." + (" Sample starting levels: FRED_API_KEY is not set." if sample else ""))
 
