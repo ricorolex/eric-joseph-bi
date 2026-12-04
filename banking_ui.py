@@ -40,15 +40,15 @@ SPOT_CSS = """
   padding:18px 22px; margin:6px 0 14px 0; box-shadow:0 6px 20px rgba(11,31,58,.15); }
 .sp-eyebrow { letter-spacing:.16em; font-size:.68rem; font-weight:600; color:#7dd3e0; }
 .sp-title { font-size:1.55rem; font-weight:800; line-height:1.15; overflow-wrap:anywhere; }
-.sp-sub { font-size:.86rem; color:#cfe8ee; margin-top:2px; }
+.sp-sub { font-size:.86rem; color:#e0e8ed; margin-top:2px; }
 .sp-pills { display:flex; gap:8px; flex-wrap:wrap; }
 .sp-pill { display:inline-flex; flex-direction:column; border-radius:12px; padding:6px 12px; min-width:104px; }
 .sp-pill small { font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; opacity:.75; font-weight:600; }
 .sp-pill b { font-size:.82rem; font-weight:700; line-height:1.2; }
 .sp-group { font-size:.7rem; letter-spacing:.14em; text-transform:uppercase; font-weight:700; color:#0e7490; margin:10px 0 6px 2px; }
 .sp-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
-.sp-card { background:#fff; border:1px solid #e5eaf1; border-radius:12px; padding:10px 14px; min-width:0; }
-.sp-label { font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; color:#64748b; font-weight:600; }
+.sp-card { background:#fff; border:1px solid #e1e8f0; border-radius:12px; padding:10px 14px; min-width:0; }
+.sp-label { font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; color:#52627a; font-weight:600; }
 .sp-value { font-size:1.2rem; font-weight:800; color:#0b1f3a; line-height:1.25; margin-top:1px; overflow-wrap:anywhere; }
 .sp-long { font-size:.95rem; line-height:1.3; }
 .sp-note { font-size:.72rem; color:#0e7490; margin-top:1px; overflow-wrap:anywhere; }
@@ -56,16 +56,16 @@ SPOT_CSS = """
   border-radius:0 10px 10px 0; font-size:.9rem; }
 </style>
 """
-COVER_STYLE = {"Underserved": ("#dff3f6", "#0b5f73"), "Balanced": ("#e8eef5", "#0b1f3a"),
+COVER_STYLE = {"Underserved": ("#e8f6f8", "#0e4d64"), "Balanced": ("#e8eef6", "#0b1f3a"),
                "Saturated": ("#fef3c7", "#92400e"), "No branch in ZIP": ("#fee2e2", "#991b1b")}
-CAPTURE_STYLE = {"Under-captured": ("#dff3f6", "#0b5f73"), "Typical": ("#e8eef5", "#0b1f3a"),
-                 "Deposit-rich": ("#e0e7ff", "#312e81")}
-HHI_STYLE = {"Highly concentrated": ("#fef3c7", "#92400e"), "Moderately concentrated": ("#e8eef5", "#0b1f3a"),
-             "Fragmented": ("#dff3f6", "#0b5f73")}
+CAPTURE_STYLE = {"Under-captured": ("#e8f6f8", "#0e4d64"), "Typical": ("#e8eef6", "#0b1f3a"),
+                 "Deposit-rich": ("#e8f6f8", "#0e4d64")}
+HHI_STYLE = {"Highly concentrated": ("#fef3c7", "#92400e"), "Moderately concentrated": ("#e8eef6", "#0b1f3a"),
+             "Fragmented": ("#e8f6f8", "#0e4d64")}
 
 
 def _pill(label: str, value: str, styles: dict) -> str:
-    bg, fg = styles.get(value, ("#e8eef5", "#0b1f3a"))
+    bg, fg = styles.get(value, ("#e8eef6", "#0b1f3a"))
     return f'<div class="sp-pill" style="background:{bg};color:{fg}"><small>{escape(label)}</small><b>{escape(str(value))}</b></div>'
 
 

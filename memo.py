@@ -303,7 +303,7 @@ def build_pdf(m: dict) -> bytes:
     navy, teal = colors.HexColor("#" + NAVY), colors.HexColor("#" + TEAL)
     ss = getSampleStyleSheet()
     body = ParagraphStyle("body", parent=ss["BodyText"], fontName="Helvetica", fontSize=9.6, leading=13, spaceAfter=5)
-    small = ParagraphStyle("small", parent=body, fontSize=8, leading=10.5, textColor=colors.HexColor("#4b5b6b"))
+    small = ParagraphStyle("small", parent=body, fontSize=8, leading=10.5, textColor=colors.HexColor("#4d5d6a"))
     h1 = ParagraphStyle("h1", parent=body, fontName="Helvetica-Bold", fontSize=13, textColor=navy, spaceBefore=12, spaceAfter=5)
     h2 = ParagraphStyle("h2", parent=body, fontName="Helvetica-Bold", fontSize=11, textColor=teal, spaceBefore=8, spaceAfter=4)
     title = ParagraphStyle("title", parent=body, fontName="Helvetica-Bold", fontSize=18, textColor=navy, spaceAfter=3, leading=22)
@@ -319,8 +319,8 @@ def build_pdf(m: dict) -> bytes:
         data = [[Paragraph(escape(_pdf_text(c)), cell_h if i == 0 else cell) for c in r] for i, r in enumerate(rows)]
         t = Table(data, repeatRows=1, hAlign="LEFT")
         t.setStyle(TableStyle([("BACKGROUND", (0, 0), (-1, 0), navy),
-                               ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#EEF3F7")]),
-                               ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#c4ced8")),
+                               ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f4f7fb")]),
+                               ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#e0e8ed")),
                                ("VALIGN", (0, 0), (-1, -1), "TOP"),
                                ("LEFTPADDING", (0, 0), (-1, -1), 4), ("RIGHTPADDING", (0, 0), (-1, -1), 4),
                                ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 3)]))
@@ -378,7 +378,7 @@ def build_pdf(m: dict) -> bytes:
             canvas.drawString(0.8 * inch, h - 0.55 * inch, "Synoptic BI")
             canvas.setFillColor(colors.HexColor("#A5D8D4")); canvas.setFont("Helvetica", 8.5)
             canvas.drawString(0.8 * inch, h - 0.78 * inch, "FLORIDA MARKET INTELLIGENCE")
-        canvas.setFillColor(colors.HexColor("#6b7a8a")); canvas.setFont("Helvetica", 8)
+        canvas.setFillColor(colors.HexColor("#52627a")); canvas.setFont("Helvetica", 8)
         canvas.drawCentredString(w / 2, 0.45 * inch, f"Synoptic BI | Confidential screening memo | Page {doc_.page}")
         canvas.restoreState()
 

@@ -7,7 +7,7 @@ import pandas as pd
 BANDS = [
     (80, "Exceptional", "#0b1f3a", "Leads this set on nearly every factor you weighted."),
     (65, "Strong", "#0e7490", "Clearly above most markets; a priority to look at first."),
-    (50, "Solid", "#3a8fa3", "Mid-to-upper pack; attractive if it fits your specific needs."),
+    (50, "Solid", "#7dd3e0", "Mid-to-upper pack; attractive if it fits your specific needs."),
     (35, "Moderate", "#b7791f", "Mixed picture; strong on some factors, weak on others."),
     (0, "Weak", "#9b2c2c", "Trails most of the set on the factors you weighted."),
 ]
@@ -22,7 +22,7 @@ SCORE_NOTE = (
 def band(score) -> tuple[str, str, str]:
     """(label, colour, meaning) for a 0-100 score."""
     if score is None or pd.isna(score):
-        return "n/a", "#64748b", "Not enough data to rate."
+        return "n/a", "#52627a", "Not enough data to rate."
     for lo, label, color, meaning in BANDS:
         if score >= lo:
             return label, color, meaning

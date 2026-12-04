@@ -388,7 +388,7 @@ def card(label: str, value: str, sub: str = "", sub2: str = "") -> str:
     from html import escape
     return (f'<div class="kpi"><div class="kpi-label">{escape(label)}</div>'
             f'<div class="kpi-value">{escape(value)}</div><div class="kpi-sub">{escape(sub)}</div>'
-            + (f'<div style="font-size:.78rem;color:#64748b;margin-top:2px">{escape(sub2)}</div>' if sub2 else "")
+            + (f'<div style="font-size:.78rem;color:#52627a;margin-top:2px">{escape(sub2)}</div>' if sub2 else "")
             + '</div>')
 
 

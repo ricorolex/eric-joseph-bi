@@ -45,7 +45,7 @@ for _m in (banking_ui, batch_ui):
 
 st.set_page_config(page_title="Synoptic BI", page_icon="📊", layout="wide", initial_sidebar_state="auto")
 
-NAVY, TEAL, SLATE = "#0b1f3a", "#0e7490", "#64748b"
+NAVY, TEAL, SLATE = "#0b1f3a", "#0e7490", "#52627a"
 HERE = os.path.dirname(os.path.abspath(__file__))
 try:  # brand mark at the top of the menu (falls back silently if the files are missing)
     st.logo(os.path.join(HERE, "static", "synoptic_logo.svg"), size="large",
@@ -74,30 +74,30 @@ st.markdown(
             margin-bottom: 6px; }
 .ph-title { font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.15rem); font-weight: 700; line-height: 1.2;
             letter-spacing: -.015em; margin: 0 0 6px 0; color: #fff; }
-.ph-sub { font-size: 1rem; color: #cfe8ee; max-width: 860px; line-height: 1.5; }
+.ph-sub { font-size: 1rem; color: #e0e8ed; max-width: 860px; line-height: 1.5; }
 .ph .pill { margin-top: 12px; }
 .pill { display:inline-block; padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; margin: 0 6px 6px 0; }
-.pill-live { background:#dcfce7; color:#166534; } .pill-sample { background:#fef3c7; color:#92400e; }
+.pill-live { background:#e8f6f8; color:#0e4d64; } .pill-sample { background:#fef3c7; color:#92400e; }
 .pill-muted { background:rgba(255,255,255,.16); color:#fff; }
 
 /* Password screen */
 .hero { background: linear-gradient(120deg, #0b1f3a 0%, #0e4d64 55%, #0e7490 100%); border-radius: 18px;
         padding: 28px 30px; margin-bottom: 20px; color: #fff; }
 .hero-title { font-size: clamp(1.8rem, 1.2rem + 2vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; }
-.hero-sub { font-size: 1rem; color: #cfe8ee; }
+.hero-sub { font-size: 1rem; color: #e0e8ed; }
 
 /* Cards */
 .kpi { background:#fff; border:1px solid #e1e8f0; border-radius:14px; padding:16px 18px; height: 100%; }
-.kpi-label { font-size:.85rem; color:#475569; font-weight:500; line-height: 1.3; }
+.kpi-label { font-size:.85rem; color:#52627a; font-weight:500; line-height: 1.3; }
 .kpi-value { font-size: clamp(1.4rem, 1.05rem + 1vw, 1.9rem); font-weight:700; color:#0b1f3a; margin-top:4px;
              line-height: 1.15; overflow-wrap: anywhere; }
 .kpi-sub { font-size:.85rem; color:#0e7490; font-weight:500; margin-top: 4px; line-height: 1.35; }
 .section-title { font-size:1.15rem; font-weight:700; color:#0b1f3a; margin: 10px 0 4px 0; }
-.section-sub { font-size:.92rem; color:#475569; margin-bottom:10px; line-height: 1.45; }
+.section-sub { font-size:.92rem; color:#52627a; margin-bottom:10px; line-height: 1.45; }
 .plain { background:#e8f6f8; color:#0b1f3a; border-radius:12px; padding:14px 16px; font-size:.95rem; line-height:1.55; }
 .task-title { font-weight:700; font-size:1.05rem; margin-bottom:4px; color:#0b1f3a; }
-.task-sub { font-size:.92rem; color:#475569; line-height: 1.45; min-height: 2.8em; }
-.site-footer { text-align:center; color:#94a3b8; font-size:.8rem; margin-top:36px; line-height: 1.5; }
+.task-sub { font-size:.92rem; color:#52627a; line-height: 1.45; min-height: 2.8em; }
+.site-footer { text-align:center; color:#52627a; font-size:.8rem; margin-top:36px; line-height: 1.5; }
 
 /* Phones and small tablets */
 @media (max-width: 640px) {
@@ -502,7 +502,7 @@ def page_compare() -> None:
         alt.Chart(long).mark_bar().encode(
             x=alt.X("Market:N", sort=chosen, title=None, axis=alt.Axis(labelAngle=0)),
             y=alt.Y("Points:Q", title="Score points"),
-            color=alt.Color("Component:N", scale=alt.Scale(range=[NAVY, TEAL, "#5eb8c4", "#f59e0b"])),
+            color=alt.Color("Component:N", scale=alt.Scale(range=[NAVY, TEAL, "#a5d8d4", "#52627a"])),
             tooltip=["Market", "Component", alt.Tooltip("Points:Q", format=".1f")],
         ).properties(height=320),
         width="stretch",

@@ -154,13 +154,13 @@ with left:
 .fi { border:1px solid #e1e8f0; border-radius:12px; overflow:hidden; margin-bottom:14px; }
 .fi-g { font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:#0e7490; margin:10px 0 6px; }
 .fi-r { display:grid; grid-template-columns: minmax(0,2.2fr) repeat(3, minmax(0,1fr)) minmax(0,1.5fr); gap:8px;
-        padding:10px 14px; border-top:1px solid #eef2f6; align-items:center; font-size:.95rem; }
+        padding:10px 14px; border-top:1px solid #f4f7fb; align-items:center; font-size:.95rem; }
 .fi-r:first-child { border-top:0; }
-.fi-h { background:#f4f7fb; color:#475569; font-size:.8rem; font-weight:600; }
+.fi-h { background:#f4f7fb; color:#52627a; font-size:.8rem; font-weight:600; }
 .fi-n { font-weight:600; color:#0b1f3a; }
 .fi-v { text-align:right; font-variant-numeric: tabular-nums; }
 .fi-b { text-align:right; font-weight:700; }
-.fi-x { text-align:right; color:#64748b; font-size:.88rem; }
+.fi-x { text-align:right; color:#52627a; font-size:.88rem; }
 .fi-l { display:none; }
 @media (max-width: 640px) {
   .fi-h { display:none; }
@@ -168,7 +168,7 @@ with left:
   .fi-n { grid-column: 1 / -1; }
   .fi-v, .fi-b { text-align:left; }
   .fi-x { grid-column: 1 / -1; text-align:left; }
-  .fi-l { display:block; font-size:.72rem; color:#64748b; font-weight:500; }
+  .fi-l { display:block; font-size:.72rem; color:#52627a; font-weight:500; }
 }
 </style>""", unsafe_allow_html=True)
     for grp in ("Borrowing costs", "Households", "Business and markets"):
@@ -222,17 +222,17 @@ with right:
     }["easing" if easing else "tightening" if tightening else "neutral"]
     for who, txt in WHO:
         st.markdown(f'<div style="background:#f4f7fb;border-radius:10px;padding:10px 12px;margin-bottom:8px;'
-                    f'font-size:.88rem;color:#33445c"><b style="color:#0b1f3a">{escape(who)}</b><br>{escape(txt)}</div>',
+                    f'font-size:.88rem;color:#52627a"><b style="color:#0b1f3a">{escape(who)}</b><br>{escape(txt)}</div>',
                     unsafe_allow_html=True)
 
 st.markdown('<div class="section-title">When the effects show up</div>', unsafe_allow_html=True)
 t1, t2, t3, t4 = st.columns(4)
 for col, color, head, body in ((t1, "#0b1f3a", "Same day", "Prime rate, credit card and business credit line rates"),
                                (t2, "#0e7490", "1 to 3 months", "Mortgage and auto rates, savings rates, the dollar"),
-                               (t3, "#5fa8b8", "6 to 12 months", "Consumer spending, home sales, business borrowing"),
-                               (t4, "#a9cfd8", "12 to 24 months", "Jobs, inflation, loan delinquencies")):
+                               (t3, "#7dd3e0", "6 to 12 months", "Consumer spending, home sales, business borrowing"),
+                               (t4, "#a5d8d4", "12 to 24 months", "Jobs, inflation, loan delinquencies")):
     col.markdown(f'<div style="border-top:3px solid {color};padding-top:8px;font-size:.88rem"><b>{head}</b><br>'
-                 f'<span style="color:#64748b">{body}</span></div>', unsafe_allow_html=True)
+                 f'<span style="color:#52627a">{body}</span></div>', unsafe_allow_html=True)
 
 with st.expander("Method and assumptions"):
     st.markdown(

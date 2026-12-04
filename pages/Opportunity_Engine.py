@@ -39,7 +39,7 @@ BEA_URL = "https://apps.bea.gov/api/data"
 TOPO_URL = "https://cdn.jsdelivr.net/npm/vega-datasets@2/data/us-10m.json"
 UA = {"User-Agent": "SynopticBI/1.0 (public economic data dashboard)"}
 TIERS = [(80, "Exceptional"), (65, "Strong"), (50, "Solid"), (35, "Moderate"), (0, "Weak")]
-TIER_COLORS = {"Exceptional": "#0b1f3a", "Strong": "#0e7490", "Solid": "#3a8fa3", "Moderate": "#b7791f", "Weak": "#9b2c2c"}
+TIER_COLORS = {"Exceptional": "#0b1f3a", "Strong": "#0e7490", "Solid": "#7dd3e0", "Moderate": "#b7791f", "Weak": "#9b2c2c"}
 PILLARS = ["Demand", "Economy", "Supply gap", "Affordability"]
 
 # ------------------------------------------------------------------------------------------------ models
@@ -509,10 +509,10 @@ with t_map:
     geo = view[["fips", "county", "score", "tier"]].copy()
     geo["id"] = geo["fips"].astype(int)
     counties = alt.topo_feature(TOPO_URL, "counties")
-    base = alt.Chart(counties).mark_geoshape(stroke="white", strokeWidth=0.6, fill="#e5e9f0").transform_filter(
+    base = alt.Chart(counties).mark_geoshape(stroke="white", strokeWidth=0.6, fill="#e1e8f0").transform_filter(
         "datum.id >= 12000 && datum.id < 13000")
     layer = alt.Chart(counties).mark_geoshape(stroke="white", strokeWidth=0.6).encode(
-        color=alt.Color("score:Q", title="Score", scale=alt.Scale(domain=[0, 100], range=["#e0f1f4", "#0e7490", "#0b1f3a"])),
+        color=alt.Color("score:Q", title="Score", scale=alt.Scale(domain=[0, 100], range=["#e8f6f8", "#0e7490", "#0b1f3a"])),
         tooltip=[alt.Tooltip("county:N", title="County"), alt.Tooltip("score:Q", format=".0f"), "tier:N"]
     ).transform_filter("datum.id >= 12000 && datum.id < 13000").transform_lookup(
         lookup="id", from_=alt.LookupData(geo, "id", ["county", "score", "tier"]))

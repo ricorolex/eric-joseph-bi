@@ -11,7 +11,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 
-NAVY, TEAL, LIGHT, GRAY = "#0b1f3a", "#0e7490", "#a5d8d4", "#64748b"
+NAVY, TEAL, LIGHT, GRAY = "#0b1f3a", "#0e7490", "#a5d8d4", "#52627a"
 CMAP = LinearSegmentedColormap.from_list("synoptic", [LIGHT, TEAL, NAVY])
 SOURCES = "Sources: U.S. Census Bureau, Bureau of Labor Statistics, Bureau of Economic Analysis, FDIC"
 
@@ -21,15 +21,15 @@ def _frame(title: str, subtitle: str, footer: str):
     ax = fig.add_axes([0.27, 0.16, 0.68, 0.64])
     fig.text(0.04, 0.93, title, fontsize=21, fontweight="bold", color=NAVY, va="center")
     fig.text(0.04, 0.865, subtitle, fontsize=12.5, color=GRAY, va="center")
-    fig.add_artist(plt.Line2D([0.04, 0.96], [0.1, 0.1], color="#e5eaf1", lw=1.2))
+    fig.add_artist(plt.Line2D([0.04, 0.96], [0.1, 0.1], color="#e1e8f0", lw=1.2))
     fig.text(0.04, 0.062, footer, fontsize=9, color=GRAY, va="center")
     fig.text(0.96, 0.062, "Synoptic BI", fontsize=11, fontweight="bold", color=TEAL, va="center", ha="right")
     for side in ("top", "right", "left"):
         ax.spines[side].set_visible(False)
-    ax.spines["bottom"].set_color("#cbd5e1")
+    ax.spines["bottom"].set_color("#e1e8f0")
     ax.tick_params(axis="y", length=0, labelsize=12, labelcolor=NAVY)
-    ax.tick_params(axis="x", labelsize=10, labelcolor=GRAY, colors="#cbd5e1")
-    ax.xaxis.grid(True, color="#eef2f6")
+    ax.tick_params(axis="x", labelsize=10, labelcolor=GRAY, colors="#e1e8f0")
+    ax.xaxis.grid(True, color="#f4f7fb")
     ax.set_axisbelow(True)
     return fig, ax
 
