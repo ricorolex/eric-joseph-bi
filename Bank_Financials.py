@@ -199,9 +199,9 @@ if pw and not st.session_state.get("bank_fin_ok"):
         st.error("Wrong password.")
     st.stop()
 
-st.markdown('<div class="ph-crumb">Lenders / Bank profiles</div><div class="ph-title">Florida bank profiles</div>'
+st.markdown('<div class="ph"><div class="ph-crumb">Synoptic BI · Lenders</div><div class="ph-title">Florida bank profiles</div>'
             '<div class="ph-sub">Quarterly call-report data for every FDIC-insured bank headquartered in Florida, '
-            'compared with peers of the same size. Source: FDIC BankFind Suite.</div>', unsafe_allow_html=True)
+            'compared with peers of the same size. Source: FDIC BankFind Suite.</div></div>', unsafe_allow_html=True)
 
 try:
     banks, rep, prior_rep = load_state("FL")

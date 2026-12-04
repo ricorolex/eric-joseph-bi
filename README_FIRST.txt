@@ -5,11 +5,12 @@ This zip is the whole app, laid out exactly as GitHub needs it:
   app.py  macro_core.py  ai_assistant.py  banking.py  banking_ui.py  batch_ui.py
   charts.py  data_sources.py  interpret.py  memo.py  routing.py
   requirements.txt  Dockerfile  DEPLOY.md
-  pages/Bank_Financials.py  pages/Macro_Outlook.py  pages/Fed_Impact.py
-  .streamlit/config.toml
+  pages/Bank_Financials.py  pages/Macro_Outlook.py  pages/Fed_Impact.py  pages/Opportunity_Engine.py
+  .streamlit/config.toml   (font, colours, navy menu)
+  static/synoptic_logo.svg, static/synoptic_icon.svg   (logo)
 
-NOT INCLUDED: pages/Opportunity_Engine.py (I never had a copy). Restore it from your GitHub history
-into the pages folder, as described in chat.
+Opportunity_Engine.py is a rebuilt version (12 opportunity models, map, county profiles).
+It uses CENSUS_API_KEY and BEA_API_KEY, which are already set.
 
 HOW TO UPLOAD (GitHub website)
 1. Unzip on a computer.

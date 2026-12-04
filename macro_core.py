@@ -393,9 +393,11 @@ def card(label: str, value: str, sub: str = "", sub2: str = "") -> str:
 
 
 def header(crumb: str, title: str, sub: str = "") -> None:
+    """Branded banner (same look as the main app)."""
     from html import escape
-    st.markdown(f'<div class="ph-crumb">{escape(crumb)}</div><div class="ph-title">{escape(title)}</div>'
-                + (f'<div class="ph-sub">{escape(sub)}</div>' if sub else ""), unsafe_allow_html=True)
+    st.markdown(f'<div class="ph"><div class="ph-crumb">Synoptic BI · {escape(crumb)}</div>'
+                f'<div class="ph-title">{escape(title)}</div>'
+                + (f'<div class="ph-sub">{escape(sub)}</div>' if sub else "") + '</div>', unsafe_allow_html=True)
 
 
 def plain(text_html: str) -> None:

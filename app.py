@@ -47,6 +47,11 @@ st.set_page_config(page_title="Synoptic BI", page_icon="📊", layout="wide", in
 
 NAVY, TEAL, SLATE = "#0b1f3a", "#0e7490", "#64748b"
 HERE = os.path.dirname(os.path.abspath(__file__))
+try:  # brand mark at the top of the menu (falls back silently if the files are missing)
+    st.logo(os.path.join(HERE, "static", "synoptic_logo.svg"), size="large",
+            icon_image=os.path.join(HERE, "static", "synoptic_icon.svg"), link="https://ericrolexjoseph.com")
+except Exception:  # noqa: BLE001
+    pass
 
 st.markdown(
     """
@@ -62,14 +67,18 @@ st.markdown(
 [data-testid="stSidebarNav"] a[aria-current="page"] span { font-weight: 600; color: #fff; }
 [data-testid="stNavSectionHeader"] { opacity: .7; letter-spacing: .02em; }
 
-/* Page header */
-.ph-crumb { font-size: .85rem; color: #64748b; margin-bottom: 4px; }
-.ph-title { font-size: clamp(1.55rem, 1.1rem + 1.4vw, 2.2rem); font-weight: 700; line-height: 1.2;
-            letter-spacing: -.015em; margin: 0 0 6px 0; color: #0b1f3a; }
-.ph-sub { font-size: 1rem; color: #475569; margin-bottom: 14px; max-width: 860px; line-height: 1.5; }
+/* Branded page header */
+.ph { background: linear-gradient(120deg, #0b1f3a 0%, #0e4d64 60%, #0e7490 100%); border-radius: 18px;
+      padding: 22px 26px 20px; margin: 0 0 18px 0; color: #fff; box-shadow: 0 8px 24px rgba(11,31,58,.14); }
+.ph-crumb { font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; color: #7dd3e0;
+            margin-bottom: 6px; }
+.ph-title { font-size: clamp(1.5rem, 1.1rem + 1.3vw, 2.15rem); font-weight: 700; line-height: 1.2;
+            letter-spacing: -.015em; margin: 0 0 6px 0; color: #fff; }
+.ph-sub { font-size: 1rem; color: #cfe8ee; max-width: 860px; line-height: 1.5; }
+.ph .pill { margin-top: 12px; }
 .pill { display:inline-block; padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 600; margin: 0 6px 6px 0; }
 .pill-live { background:#dcfce7; color:#166534; } .pill-sample { background:#fef3c7; color:#92400e; }
-.pill-muted { background:#eef2f6; color:#334155; }
+.pill-muted { background:rgba(255,255,255,.16); color:#fff; }
 
 /* Password screen */
 .hero { background: linear-gradient(120deg, #0b1f3a 0%, #0e4d64 55%, #0e7490 100%); border-radius: 18px;
@@ -109,9 +118,12 @@ st.markdown(
 )
 
 
-def page_header(crumb: str, title: str, sub: str = "") -> None:
-    st.markdown(f'<div class="ph-crumb">{escape(crumb)}</div><div class="ph-title">{escape(title)}</div>'
-                + (f'<div class="ph-sub">{escape(sub)}</div>' if sub else ""), unsafe_allow_html=True)
+def page_header(crumb: str, title: str, sub: str = "", extra_html: str = "") -> None:
+    """Branded banner used at the top of every page."""
+    crumb_txt = "Synoptic BI" + (f" · {crumb}" if crumb and crumb != "Synoptic BI" else "")
+    st.markdown(f'<div class="ph"><div class="ph-crumb">{escape(crumb_txt)}</div><div class="ph-title">{escape(title)}</div>'
+                + (f'<div class="ph-sub">{escape(sub)}</div>' if sub else "") + extra_html + '</div>',
+                unsafe_allow_html=True)
 
 
 def kpi(label: str, value: str, sub: str = "") -> str:
@@ -280,10 +292,9 @@ def settings_line() -> None:
 
 # ================================================================== PAGES
 def page_home() -> None:
-    page_header("Synoptic BI", "What do you want to do today?",
-                "Florida market, lending and macro intelligence. Pick a task below, or ask a question in plain English.")
-    st.markdown(status_pills, unsafe_allow_html=True)
-    st.write("")
+    page_header("Florida market intelligence", "What do you want to do today?",
+                "Market, lending and macro intelligence for Florida and Latin America. Pick a task below, or ask a "
+                "question in plain English.", f"<div>{status_pills}</div>")
     if MISSING_PAGES:
         st.warning("These pages are not in the repo yet, so they are hidden from the menu: "
                    + "; ".join(MISSING_PAGES) + ". Upload them into a folder named `pages` next to app.py.")
@@ -499,12 +510,13 @@ def page_compare() -> None:
 
 
 def page_batch() -> None:
-    st.markdown('<div class="ph-crumb">Markets / Batch lookup</div>', unsafe_allow_html=True)
+    page_header("Markets", "Batch lookup", "Score a list of up to 60 sites or ZIP codes at once.")
     batch_ui.render()
 
 
 def page_branches() -> None:
-    st.markdown('<div class="ph-crumb">Lenders / Branches &amp; small businesses</div>', unsafe_allow_html=True)
+    page_header("Lenders", "Branches & small businesses",
+                "Where small businesses are concentrated, and how many bank branches serve them.")
     banking_ui.render()
     ai_tools.attach_banking(ss.get("banking_ctx"))
 
@@ -809,6 +821,7 @@ nav = {sec: pages for sec, pages in nav.items() if pages}
 
 st.navigation(nav, position="sidebar", expanded=True).run()
 
-st.markdown('<div class="site-footer">© Synoptic BI · Data: U.S. Census Bureau (ACS, County Business Patterns), '
+st.markdown('<div class="site-footer"><b>Synoptic BI</b> by ERJ Consulting · '
+            '<a href="https://ericrolexjoseph.com" target="_blank">ericrolexjoseph.com</a><br>Data: U.S. Census Bureau (ACS, County Business Patterns), '
             'Bureau of Labor Statistics (QCEW), Bureau of Economic Analysis, FDIC, Federal Reserve (FRED). '
             'For informational purposes only; not legal or investment advice.</div>', unsafe_allow_html=True)
